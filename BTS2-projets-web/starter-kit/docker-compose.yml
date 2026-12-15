@@ -1,0 +1,24 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: backstage-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: backstage
+    ports:
+      - "3306:3306"
+    volumes:
+      - backstage_db_data:/var/lib/mysql
+
+  adminer:
+    image: adminer
+    container_name: backstage-adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+volumes:
+  backstage_db_data:
